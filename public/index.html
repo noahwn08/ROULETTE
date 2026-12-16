@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette Royale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="betting">
+  <div id="joinModal" class="modal">
+    <div class="modal-card">
+      <div class="logo big">Roulette Royale</div>
+      <p class="sub">Europæisk roulette · Spil live med dine venner</p>
+      <input id="nameInput" maxlength="16" placeholder="Dit navn" autocomplete="off">
+      <button id="joinBtn" class="btn primary wide">Sæt dig ved bordet</button>
+      <small class="muted">Kun for sjov. Du starter med 1.000 chips, og der er ingen rigtige penge med.</small>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">Roulette Royale</div>
+    <div class="stats">
+      <div class="stat"><small>Saldo</small><b id="balance">—</b></div>
+      <div class="stat"><small>Indsats</small><b id="totalBet">0</b></div>
+      <button id="muteBtn" class="icon-btn" title="Lyd til/fra">🔊</button>
+      <span id="conn" class="conn" title="Forbindelse"></span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="top">
+      <section class="wheel-box">
+        <canvas id="wheel"></canvas>
+        <div id="banner" class="banner hidden">
+          <div class="bnum" id="bannerNum">0</div>
+          <div class="btext" id="bannerText"></div>
+          <div class="bwin" id="bannerWin"></div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="panel status">
+          <div class="status-row">
+            <div id="statusText" class="status-text">Forbinder…</div>
+            <div id="timer" class="timer"></div>
+          </div>
+          <div class="progress"><i id="progress"></i></div>
+        </div>
+
+        <div class="panel">
+          <h3>Seneste numre</h3>
+          <div id="history" class="history"></div>
+          <div class="bar" id="statBar"><span class="r"></span><span class="z"></span><span class="b"></span></div>
+          <div class="bar-legend" id="statLegend"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Spillere ved bordet</h3>
+          <ul id="players" class="players"></ul>
+        </div>
+
+        <div class="panel chat">
+          <h3>Chat</h3>
+          <ul id="chatLog" class="chat-log"></ul>
+          <form id="chatForm"><input id="chatInput" maxlength="200" placeholder="Skriv en besked…" autocomplete="off"></form>
+        </div>
+      </aside>
+    </div>
+
+    <section class="table-section">
+      <div class="table-wrap"><div id="table"></div></div>
+      <div class="controls">
+        <div id="chipSelect" class="chip-select"></div>
+        <div class="buttons">
+          <button class="btn" id="undoBtn">↶ Fortryd</button>
+          <button class="btn" id="clearBtn">Ryd</button>
+          <button class="btn" id="rebetBtn">↻ Gentag</button>
+          <button class="btn" id="doubleBtn">×2 Dobbelt</button>
+          <button class="btn primary hidden" id="refillBtn">Hent 1.000 chips</button>
+        </div>
+      </div>
+      <p class="hint">Klik på et tal for plein (35:1). Klik på stregen mellem to tal for split (17:1), i et hjørne for carré (8:1) og på den nederste kant for street eller sixline.</p>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
